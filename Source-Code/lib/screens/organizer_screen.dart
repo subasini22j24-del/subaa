@@ -7,6 +7,7 @@ import '../models/booking.dart';
 import '../models/stay.dart';
 import '../services/booking_database.dart';
 import '../theme/app_theme.dart';
+import '../utils/booking_filters.dart';
 import '../widgets/booking_card.dart';
 import 'booking_detail_screen.dart';
 import 'booking_form_screen.dart';
@@ -212,10 +213,15 @@ class _OrganizerScreenState extends State<OrganizerScreen> {
                     child: Row(
                       children: BookingStatus.values.map((status) {
                         final selected = status == _selectedStatus;
+                        final count = countBookingsByStatus(
+                          _bookings,
+                          status,
+                          DateTime.now(),
+                        );
                         return Padding(
                           padding: const EdgeInsets.only(right: 8),
                           child: ChoiceChip(
-                            label: Text(_statusLabel(status)),
+                            label: Text('${_statusLabel(status)} ($count)'),
                             selected: selected,
                             showCheckmark: false,
                             onSelected: (_) =>

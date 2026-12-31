@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hotel_stay_organizer/models/booking.dart';
+import 'package:hotel_stay_organizer/utils/booking_filters.dart';
 import 'package:hotel_stay_organizer/utils/booking_validation.dart';
 
 void main() {
@@ -89,5 +90,33 @@ void main() {
         isNull,
       );
     });
+  });
+
+  test('counts bookings by upcoming, current, and past status', () {
+    final now = DateTime(2026, 12, 31, 16);
+    final bookings = [
+      Booking(
+        hotelName: 'Future stay',
+        address: '1 Future Lane',
+        checkIn: now.add(const Duration(days: 1)),
+        checkOut: now.add(const Duration(days: 2)),
+      ),
+      Booking(
+        hotelName: 'Current stay',
+        address: '2 Present Lane',
+        checkIn: now.subtract(const Duration(hours: 1)),
+        checkOut: now.add(const Duration(hours: 1)),
+      ),
+      Booking(
+        hotelName: 'Past stay',
+        address: '3 Memory Lane',
+        checkIn: now.subtract(const Duration(days: 2)),
+        checkOut: now.subtract(const Duration(days: 1)),
+      ),
+    ];
+
+    expect(countBookingsByStatus(bookings, BookingStatus.upcoming, now), 1);
+    expect(countBookingsByStatus(bookings, BookingStatus.current, now), 1);
+    expect(countBookingsByStatus(bookings, BookingStatus.past, now), 1);
   });
 }
