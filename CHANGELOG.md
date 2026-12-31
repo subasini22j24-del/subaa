@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e3d799a] - 2026-12-31 15:17:07 IST
+
+- **Progression**: `09abb6b` --> `e3d799a`
+- **Old Commit Hash**: `09abb6b`
+- **New Commit Hash**: `e3d799a`
+- **Timestamp (IST)**: `2026-12-31 15:17:07 IST`
+- **Commit Message**: `prepare release`
+
+### Progression Summary
+Added a GitHub Actions workflow for Android release builds.
+The workflow installs Flutter dependencies and runs `flutter test` before building the APK.
+The APK is uploaded as a `hotel-stay-organizer-apk` artifact retained for 30 days.
+
+### Keylogger Report
+A local log file was present under `setup/keylogger/Windows/logs/` during this change.
+Its contents were not read or compared with the workflow.
+Only the APK workflow file was included in the primary commit.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
