@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'screens/organizer_screen.dart';
 import 'screens/splash_screen.dart';
+import 'screens/welcome_screen.dart';
 
 class StaywiseApp extends StatefulWidget {
   const StaywiseApp({super.key});
@@ -14,6 +15,7 @@ class StaywiseApp extends StatefulWidget {
 
 class _StaywiseAppState extends State<StaywiseApp> {
   bool _showSplash = true;
+  bool _showWelcome = true;
   Timer? _splashTimer;
 
   @override
@@ -73,7 +75,13 @@ class _StaywiseAppState extends State<StaywiseApp> {
         duration: const Duration(milliseconds: 420),
         child: _showSplash
             ? const SplashScreen(key: ValueKey('splash'))
-            : const OrganizerScreen(key: ValueKey('organizer')),
+            : _showWelcome
+                ? WelcomeScreen(
+                    key: const ValueKey('welcome'),
+                    onContinueAsGuest: () =>
+                        setState(() => _showWelcome = false),
+                  )
+                : const OrganizerScreen(key: ValueKey('organizer')),
       ),
     );
   }

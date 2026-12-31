@@ -7,7 +7,7 @@ import 'package:hotel_stay_organizer/app.dart';
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('Staywise splash transitions to the trip overview',
+  testWidgets('Staywise splash transitions to the welcome screen',
       (tester) async {
     await tester.pumpWidget(const StaywiseApp());
 
@@ -17,6 +17,12 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
 
+    expect(find.text('Your next stay,\nall in one place.'), findsOneWidget);
+    expect(find.text('Log in'), findsOneWidget);
+    expect(find.text('Create an account'), findsOneWidget);
+
+    await tester.tap(find.text('Explore as a guest'));
+    await tester.pumpAndSettle();
     expect(find.text('Make room for\na little getaway.'), findsOneWidget);
     expect(find.text('Next up'), findsOneWidget);
     expect(find.text('Overview'), findsOneWidget);
@@ -28,6 +34,9 @@ void main() {
       (tester) async {
     await tester.pumpWidget(const StaywiseApp());
     await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Explore as a guest'));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('My stays'));
