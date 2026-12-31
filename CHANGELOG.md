@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0160711] - 2026-12-31 15:32:29 IST
+
+- **Progression**: `e3d799a` --> `96a4e57` --> `0160711`
+- **Old Commit Hash**: `e3d799a`
+- **New Commit Hash**: `0160711`
+- **Timestamp (IST)**: `2026-12-31 15:32:29 IST`
+- **Commit Message**: `themefeat: show booking counts on status tabs`
+
+### Progression Summary
+Added booking counts to the Upcoming, Current, and Past filters.
+Extracted status-count logic into a testable helper.
+Added a unit test covering counts for each booking status.
+
+### Keylogger Report
+A local log file was present under `setup/keylogger/Windows/logs/` during this change.
+Its contents were not read or compared with the app changes.
+Only the booking filter, helper, and test files were included in the primary commit.
+
+---
+
 ## [e3d799a] - 2026-12-31 15:17:07 IST
 
 - **Progression**: `09abb6b` --> `e3d799a`
