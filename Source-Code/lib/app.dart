@@ -1,10 +1,11 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'screens/organizer_screen.dart';
 import 'screens/splash_screen.dart';
 import 'screens/welcome_screen.dart';
+import 'theme/app_theme.dart';
 
 class StaywiseApp extends StatefulWidget {
   const StaywiseApp({super.key});
@@ -35,42 +36,10 @@ class _StaywiseAppState extends State<StaywiseApp> {
 
   @override
   Widget build(BuildContext context) {
-    const ink = Color(0xFF24332F);
-    const forest = Color(0xFF315C4C);
-
     return MaterialApp(
       title: 'Staywise',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: const Color(0xFFF7F6F1),
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: forest,
-          brightness: Brightness.light,
-          surface: const Color(0xFFF7F6F1),
-        ),
-        textTheme: ThemeData.light().textTheme.apply(
-              bodyColor: ink,
-              displayColor: ink,
-            ),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFFF7F6F1),
-          foregroundColor: ink,
-          surfaceTintColor: Colors.transparent,
-        ),
-        navigationBarTheme: NavigationBarThemeData(
-          backgroundColor: Colors.white,
-          indicatorColor: forest.withValues(alpha: 0.12),
-          labelTextStyle: WidgetStateProperty.resolveWith(
-            (states) => TextStyle(
-              fontSize: 12,
-              fontWeight: states.contains(WidgetState.selected)
-                  ? FontWeight.w700
-                  : FontWeight.w500,
-            ),
-          ),
-        ),
-      ),
+      theme: AppTheme.light,
       home: AnimatedSwitcher(
         duration: const Duration(milliseconds: 420),
         child: _showSplash

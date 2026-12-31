@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _forest = Color(0xFF315C4C);
 const _ink = Color(0xFF24332F);
@@ -57,7 +57,7 @@ class WelcomeScreen extends StatelessWidget {
                   const _WelcomeIllustration(),
                   const SizedBox(height: 24),
                   Text(
-                    'Your next stay,\\nall in one place.',
+                    'Your next stay,\nall in one place.',
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                           color: _ink,
                           height: 1.12,
@@ -323,12 +323,13 @@ class _AccountFormState extends State<_AccountForm> {
         ),
         child: SafeArea(
           top: false,
-          child: Form(
-            key: _formKey,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+          child: SingleChildScrollView(
+            child: Form(
+              key: _formKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                 Center(
                   child: Container(
                     width: 38,
@@ -384,7 +385,7 @@ class _AccountFormState extends State<_AccountForm> {
                 ),
                 const SizedBox(height: 15),
                 const Text(
-                  'Account sign-in isn’t connected yet. You can still explore '
+                  "Account sign-in isn't connected yet. You can still explore "
                   'Staywise as a guest.',
                   style: TextStyle(color: _muted, fontSize: 12, height: 1.4),
                 ),
@@ -411,7 +412,8 @@ class _AccountFormState extends State<_AccountForm> {
                     child: Text(widget.isRegister ? 'Create account' : 'Log in'),
                   ),
                 ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

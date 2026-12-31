@@ -1,20 +1,28 @@
-# Source-Code/
+# Staywise — Hotel Stay Organizer
 
-The Flutter application lives here. All `flutter` commands run from this folder.
+Staywise keeps hotel reservations, dates, confirmation details, and personal notes together. Booking records are stored in a local SQLite database on the device.
+
+## Requirements
+
+- Flutter SDK compatible with Dart `^3.14.3`
+- Android Studio or an Android device/emulator for running the SQLite-backed app
+
+## Run
+
+From this directory:
 
 ```powershell
-cd Source-Code
 flutter pub get
-flutter run -d chrome --web-port=8080
-flutter run            # Android device / emulator
+flutter test
+flutter run
+```
+
+The welcome screen includes login and account-creation forms for the future authentication flow. No authentication provider is configured yet; choose **Explore as a guest** to use the organizer.
+
+## Release APK
+
+```powershell
 flutter build apk --release
 ```
 
-## Starting a new project here
-
-If this folder is empty, scaffold the app in place:
-
-```powershell
-flutter create . --project-name <your_app> --org com.example --platforms=android,web
-```
-
+The APK is written under `build/app/outputs/flutter-apk/`. Build output is excluded from Git.
